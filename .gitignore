@@ -1,0 +1,5 @@
+*.pdf
+!sprawozdanie.pdf
+
+.venv
+.idea
