@@ -94,7 +94,7 @@ def effective_bandwidth(spectrum, freqs, centroid=None):
     return bandwidth
 
 
-def band_energy_ratio(spectrum, freqs, subbands=None, use_power=True):
+def band_energy_ratio(spectrum, freqs, subbands=None):
     """
     Oblicza współczynniki energii w podpasmach (ERSB - Energy Ratio SubBand).
     Domyślnie dzieli pasmo na 4 podpasma zgodne z krytycznymi pasmami słuchu:
@@ -156,7 +156,7 @@ def band_energy_ratio(spectrum, freqs, subbands=None, use_power=True):
     return results
 
 
-def spectral_flatness(spectrum, use_power=True, epsilon=1e-10):
+def spectral_flatness(spectrum, epsilon=1e-10):
     """
     Oblicza współczynnik płaskości widma (SFM - Spectral Flatness Measure).
     Jest to stosunek średniej geometrycznej do średniej arytmetycznej.
@@ -193,7 +193,7 @@ def spectral_flatness(spectrum, use_power=True, epsilon=1e-10):
     return sfm
 
 
-def spectral_crest(spectrum, use_power=True):
+def spectral_crest(spectrum):
     """
     Oblicza współczynnik grzebieniasty widma (SCF - Spectral Crest Factor).
     Jest to stosunek maksymalnej wartości do średniej wartości w widmie.
@@ -225,7 +225,7 @@ def spectral_crest(spectrum, use_power=True):
     return scf
 
 
-def compute_all_spectral_features(spectrum, freqs, use_power=True):
+def compute_all_spectral_features(spectrum, freqs):
     """
     Kompleksowa funkcja obliczająca wszystkie parametry częstotliwościowe.
 
@@ -240,14 +240,12 @@ def compute_all_spectral_features(spectrum, freqs, use_power=True):
     features = {}
 
     # Podstawowe parametry
-    features['spectral_volume'] = spectral_volume(spectrum, use_power)
-    features['spectral_centroid'] = spectral_centroid(spectrum, freqs, use_power)
-    features['spectral_bandwidth'] = effective_bandwidth(spectrum, freqs,
-                                                         centroid=features['spectral_centroid'],
-                                                         use_power=use_power)
+    features['spectral_volume'] = spectral_volume(spectrum)
+    features['spectral_centroid'] = spectral_centroid(spectrum, freqs)
+    features['spectral_bandwidth'] = effective_bandwidth(spectrum, freqs, centroid=features['spectral_centroid'])
 
     # Energia w podpasmach (ERSB)
-    ersb_results = band_energy_ratio(spectrum, freqs, use_power=use_power)
+    ersb_results = band_energy_ratio(spectrum, freqs)
     features['ersb1'] = ersb_results['ersb1']
     features['ersb2'] = ersb_results['ersb2']
     features['ersb3'] = ersb_results['ersb3']
@@ -255,7 +253,7 @@ def compute_all_spectral_features(spectrum, freqs, use_power=True):
         features['ersb4'] = ersb_results['ersb4']
 
     # Płaskość i grzebieniastość
-    features['spectral_flatness'] = spectral_flatness(spectrum, use_power)
-    features['spectral_crest'] = spectral_crest(spectrum, use_power)
+    features['spectral_flatness'] = spectral_flatness(spectrum)
+    features['spectral_crest'] = spectral_crest(spectrum)
 
     return features

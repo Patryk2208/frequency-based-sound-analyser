@@ -70,7 +70,7 @@ def plot_spectrogram_on_axis(ax, T, F, S, dynamic_range_db=60):
     ax.set_title('Spektrogram')
     return im
 
-def _compute_cepstrum(frame, fs):
+def compute_cepstrum(frame, fs):
     """
     Oblicza cepstrum rzeczywiste dla pojedynczej ramki.
     Cepstrum = IFFT( log(|FFT(frame)|^2) )
@@ -108,7 +108,7 @@ def estimate_pitch_cepstrum(frame, fs, min_freq=50, max_freq=500):
     pitch (float): estymowana częstotliwość podstawowa [Hz] lub 0
     confidence (float): miara ufności (0-1)
     """
-    quefrency, c = _compute_cepstrum(frame, fs)
+    quefrency, c = compute_cepstrum(frame, fs)
 
     # Zakres queffrency odpowiadający okresom: T = 1/f
     min_period = 1.0 / max_freq
@@ -326,7 +326,7 @@ def analyze_frame_advanced(frame, fs, window_type='hamming'):
     frame_windowed = apply_window(frame, window_type)
 
     # Cepstrum
-    quefrency, cepstrum = _compute_cepstrum(frame_windowed, fs)
+    quefrency, cepstrum = compute_cepstrum(frame_windowed, fs)
     pitch, confidence = estimate_pitch_cepstrum(frame_windowed, fs)
 
     # Formanty
