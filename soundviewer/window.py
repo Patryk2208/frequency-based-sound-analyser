@@ -644,7 +644,6 @@ class AudioAnalyzerApp:
 
             # Konwersja do dB dla wyświetlenia
             spectrum_db = 20 * np.log10(spectrum + 1e-10)
-            spectrum_db = spectrum
 
             # Rysowanie wykresu
             self.ax_freq.clear()

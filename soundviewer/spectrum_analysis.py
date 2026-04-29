@@ -13,7 +13,7 @@ def spectral_volume(spectrum):
     """
     power = spectrum ** 2
     mean_power = np.mean(power, axis=-1)
-    return mean_power
+    return np.sqrt(mean_power)
 
 
 def spectral_centroid(spectrum, freqs):
@@ -34,9 +34,9 @@ def spectral_centroid(spectrum, freqs):
         return_float = True
     else:
         return_float = False
-
-    numerator = np.sum(freqs * spectrum, axis=1)
-    denominator = np.sum(spectrum, axis=1)
+    power = spectrum ** 2
+    numerator = np.sum(freqs * power, axis=1)
+    denominator = np.sum(power, axis=1)
 
     denominator = np.where(denominator < 1e-10, 1e-10, denominator)
     centroid = numerator / denominator
@@ -66,7 +66,7 @@ def effective_bandwidth(spectrum, freqs, centroid=None):
         return_float = False
 
     if centroid is None:
-        centroid = spectral_centroid(spectrum, freqs, use_power)
+        centroid = spectral_centroid(spectrum, freqs)
 
     spectrum2 = spectrum ** 2
 
